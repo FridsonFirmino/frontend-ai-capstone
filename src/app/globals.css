@@ -24,3 +24,45 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ── Sign-up decorative panel ────────────────────────────────────────────── */
+.signup-panel-bg {
+  background:
+    radial-gradient(ellipse at 20% 50%, hsl(270 80% 40% / 0.6) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, hsl(240 90% 55% / 0.5) 0%, transparent 55%),
+    radial-gradient(ellipse at 60% 80%, hsl(290 70% 50% / 0.4) 0%, transparent 50%),
+    linear-gradient(135deg, hsl(255 80% 25%) 0%, hsl(230 75% 20%) 50%, hsl(270 70% 15%) 100%);
+  animation: panel-shimmer 8s ease-in-out infinite alternate;
+}
+
+@keyframes panel-shimmer {
+  0%   { filter: brightness(1) saturate(1); }
+  100% { filter: brightness(1.08) saturate(1.15); }
+}
+
+/* ── animate-in utilities (subset) ──────────────────────────────────────── */
+.animate-in {
+  animation-fill-mode: both;
+}
+
+.fade-in {
+  animation-name: fade-in;
+}
+
+.slide-in-from-bottom-4 {
+  animation-name: slide-in-from-bottom-4;
+}
+
+.duration-500 {
+  animation-duration: 500ms;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-in-from-bottom-4 {
+  from { transform: translateY(1rem); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
