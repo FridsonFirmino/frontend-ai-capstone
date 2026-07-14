@@ -1,12 +1,12 @@
 "use client";
 
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { signUpSchema, type SignUpFormData } from "@/types/sign-up.schema";
 import FormField from "@/components/ui/FormField";
 import PasswordField from "@/components/ui/PasswordField";
 import SocialButton from "@/components/ui/SocialButton";
+import { signUpSchema, type SignUpFormData } from "@/lib/sign-up.schema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 function SuccessState() {
   return (
@@ -81,7 +81,11 @@ export default function SignUpForm() {
   return (
     <div className="w-full space-y-6">
       {/* Social sign-in */}
-      <div className="space-y-3" role="group" aria-label="Sign up with a provider">
+      <div
+        className="space-y-3"
+        role="group"
+        aria-label="Sign up with a provider"
+      >
         <SocialButton provider="google" />
         <SocialButton provider="github" />
       </div>
